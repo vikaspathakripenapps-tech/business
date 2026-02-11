@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier Bespoke | Luxury Customization House</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #c9a961;
+            --gold-light: #e8d5a3;
+            --gold-dark: #a08340;
+            --black: #0a0a0a;
+            --charcoal: #1a1a1a;
+            --cream: #f5f2eb;
+            --white: #ffffff;
+            --transition-slow: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-medium: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-fast: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--black);
+            color: var(--cream);
+            overflow-x: hidden;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Luxury Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            background: rgba(201, 169, 97, 0.1);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.3s ease;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 2rem 5%;
+            transition: var(--transition-medium);
+            mix-blend-mode: difference;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1.2rem 5%;
+            mix-blend-mode: normal;
+            border-bottom: 1px solid rgba(201, 169, 97, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 300;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.8s ease;
+        }
+
+        .logo:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 4rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition-fast);
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.5s ease;
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+            letter-spacing: 4px;
+        }
+
+        /* Hero Section with Parallax */
+        .hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1920&q=80') center/cover;
+            will-change: transform;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom,
+                    rgba(10, 10, 10, 0.3) 0%,
+                    rgba(10, 10, 10, 0.6) 50%,
+                    rgba(10, 10, 10, 0.9) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--gold);
+            letter-spacing: 4px;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .hero-title span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(100%);
+            animation: revealText 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .hero-title span:nth-child(1) {
+            animation-delay: 0.8s;
+        }
+
+        .hero-title span:nth-child(2) {
+            animation-delay: 1s;
+        }
+
+        .hero-title span:nth-child(3) {
+            animation-delay: 1.2s;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: rgba(245, 242, 235, 0.8);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            opacity: 0;
+            animation: fadeIn 1s forwards 1.5s;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            padding: 1.5rem 3rem;
+            border: 1px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeIn 1s forwards 1.8s;
+            transition: var(--transition-medium);
+        }
+
+        .hero-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .hero-cta:hover::before {
+            left: 0;
+        }
+
+        .hero-cta:hover {
+            color: var(--black);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            opacity: 0;
+            animation: fadeIn 1s forwards 2.2s;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollLine 2s infinite;
+        }
+
+        /* Parallax Section */
+        .parallax-section {
+            position: relative;
+            height: 60vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .parallax-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 10, 0.7);
+        }
+
+        .parallax-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .parallax-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--gold);
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .parallax-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 300;
+            line-height: 1.3;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 8rem 5%;
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .section-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--gold);
+            letter-spacing: 4px;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            color: rgba(245, 242, 235, 0.6);
+            font-size: 1rem;
+            letter-spacing: 2px;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Filter Styling */
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 5rem;
+            position: relative;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: none;
+            color: rgba(245, 242, 235, 0.5);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: var(--transition-fast);
+        }
+
+        .filter-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.5s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            color: var(--gold);
+        }
+
+        .filter-btn.active::after {
+            width: 100%;
+        }
+
+        /* Luxury Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4rem;
+            perspective: 1000px;
+        }
+
+        .product-card {
+            position: relative;
+            background: var(--charcoal);
+            overflow: hidden;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: var(--transition-medium);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 1px solid transparent;
+            transition: var(--transition-medium);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .product-card:hover::before {
+            border-color: var(--gold);
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            height: 450px;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            filter: grayscale(20%);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.9) 0%, transparent 50%);
+            opacity: 0;
+            transition: var(--transition-medium);
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .product-actions {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            gap: 1.5rem;
+            opacity: 0;
+            transition: var(--transition-medium);
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
+        }
+
+        .action-btn {
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: transparent;
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            transform: translateY(20px);
+        }
+
+        .product-card:hover .action-btn {
+            transform: translateY(0);
+        }
+
+        .action-btn:nth-child(2) {
+            transition-delay: 0.1s;
+        }
+
+        .action-btn:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--black);
+        }
+
+        .product-info {
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .product-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+            transition: var(--transition-fast);
+        }
+
+        .product-card:hover .product-name {
+            color: var(--gold);
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: rgba(245, 242, 235, 0.6);
+            margin-bottom: 1.5rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .product-meta {
+            font-size: 0.8rem;
+            color: rgba(245, 242, 235, 0.4);
+            letter-spacing: 2px;
+        }
+
+        .view-details {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-fast);
+        }
+
+        .view-details:hover {
+            gap: 1rem;
+        }
+
+        /* Modal - Luxury Style */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 10, 0.98);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-medium);
+            backdrop-filter: blur(20px);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            position: relative;
+            transform: scale(0.9) translateY(50px);
+            transition: var(--transition-slow);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -60px;
+            right: 0;
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: var(--white);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition-fast);
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--black);
+            transform: rotate(90deg);
+        }
+
+        .modal-image-section {
+            position: relative;
+            overflow: hidden;
+            background: var(--charcoal);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .view-360-btn {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 1rem 2rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            backdrop-filter: blur(10px);
+        }
+
+        .view-360-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .modal-details {
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .modal-category {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .specs-list {
+            margin-bottom: 3rem;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .spec-label {
+            color: rgba(245, 242, 235, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+        }
+
+        .spec-value {
+            color: var(--cream);
+            font-weight: 400;
+        }
+
+        .modal-description {
+            font-size: 1rem;
+            line-height: 2;
+            color: rgba(245, 242, 235, 0.7);
+            margin-bottom: 3rem;
+            font-style: italic;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .btn-luxury {
+            flex: 1;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 1.5rem 3rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: var(--transition-medium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-luxury::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn-luxury:hover::before {
+            left: 0;
+        }
+
+        .btn-luxury:hover {
+            color: var(--black);
+        }
+
+        /* 360 Viewer */
+        .viewer-360 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--black);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .viewer-360.active {
+            display: flex;
+        }
+
+        .viewer-container {
+            width: 80%;
+            max-width: 900px;
+            height: 70vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .viewer-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            cursor: grab;
+        }
+
+        .viewer-image:active {
+            cursor: grabbing;
+        }
+
+        .viewer-controls {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .viewer-instruction {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+
+        .viewer-close {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: var(--white);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: var(--transition-fast);
+        }
+
+        .viewer-close:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--black);
+            transform: rotate(90deg);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes revealText {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scrollLine {
+            0% {
+                transform: scaleY(1);
+                transform-origin: top;
+            }
+
+            50% {
+                transform: scaleY(0);
+                transform-origin: top;
+            }
+
+            50.1% {
+                transform: scaleY(0);
+                transform-origin: bottom;
+            }
+
+            100% {
+                transform: scaleY(1);
+                transform-origin: bottom;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Reveal on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: var(--transition-slow);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3rem;
+            }
+
+            .modal-content {
+                grid-template-columns: 1fr;
+                height: 90vh;
+            }
+
+            .modal-image-section {
+                height: 40vh;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image-wrapper {
+                height: 350px;
+            }
+
+            .parallax-section {
+                background-attachment: scroll;
+            }
+
+            .modal-details {
+                padding: 2rem;
+            }
+
+            .modal-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Grain Texture Overlay */
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="grain"></div>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">ATELIER BESPOKE</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#collection">Collection</a></li>
+                <li><a href="#craft">Craftsmanship</a></li>
+                <li><a href="#atelier">Atelier</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-subtitle">Est. 2024</div>
+            <h1 class="hero-title">
+                <span>Where</span>
+                <span>Luxury</span>
+                <span>Meets Personalization</span>
+            </h1>
+            <p class="hero-description">
+                Discover an exclusive collection of bespoke trophies, artisan keychains,
+                refined healthcare instruments, and distinguished accessories—each piece
+                meticulously crafted to embody your unique vision.
+            </p>
+            <a href="#collection" class="hero-cta">
+                Explore Collection <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+        <div class="scroll-indicator">
+            <span
+                style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 3px; color: var(--gold);">Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Parallax Divider 1 -->
+    <section class="parallax-section"
+        style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&q=80');">
+        <div class="parallax-content reveal">
+            <div class="parallax-label">The Art of Detail</div>
+            <h2 class="parallax-title">Every piece tells a story of uncompromising excellence</h2>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="collection">
+        <div class="section-header reveal">
+            <span class="section-label">Curated Selection</span>
+            <h2 class="section-title">The Collection</h2>
+            <p class="section-subtitle">
+                Browse our distinguished categories, each representing the pinnacle
+                of craftsmanship and customizable elegance.
+            </p>
+        </div>
+
+        <div class="filter-container reveal">
+            <button class="filter-btn active" onclick="filterProducts('all')">All Works</button>
+            <button class="filter-btn" onclick="filterProducts('trophies')">Trophies</button>
+            <button class="filter-btn" onclick="filterProducts('keychains')">Keychains</button>
+            <button class="filter-btn" onclick="filterProducts('healthcare')">Healthcare</button>
+            <button class="filter-btn" onclick="filterProducts('pens')">Writing Instruments</button>
+            <button class="filter-btn" onclick="filterProducts('dairy')">Artisan Dairy</button>
+            <button class="filter-btn" onclick="filterProducts('other')">Bespoke Objects</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Products rendered here -->
+        </div>
+    </section>
+
+    <!-- Parallax Divider 2 -->
+    <section class="parallax-section"
+        style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&q=80');">
+        <div class="parallax-content reveal">
+            <div class="parallax-label">Customization</div>
+            <h2 class="parallax-title">Your vision, realized through masterful artisanry</h2>
+        </div>
+    </section>
+
+    <!-- Product Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-image-section">
+                <img src="" alt="" class="modal-image" id="modalImage">
+                <button class="view-360-btn" onclick="open360Viewer()">
+                    <i class="fas fa-sync-alt"></i> Experience 360°
+                </button>
+            </div>
+            <div class="modal-details">
+                <span class="modal-category" id="modalCategory">Category</span>
+                <h2 class="modal-title" id="modalTitle">Product Name</h2>
+
+                <div class="specs-list">
+                    <div class="spec-item">
+                        <span class="spec-label">Material</span>
+                        <span class="spec-value" id="modalMaterial">Premium Crystal</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Dimensions</span>
+                        <span class="spec-value" id="modalDimensions">12" x 8" x 3"</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Weight</span>
+                        <span class="spec-value" id="modalWeight">3.2 kg</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Craftsmanship</span>
+                        <span class="spec-value" id="modalCustomization">Hand-engraved</span>
+                    </div>
+                </div>
+
+                <p class="modal-description" id="modalDescription">
+                    A masterpiece of artisanal excellence, crafted to commemorate
+                    life's most significant achievements with timeless elegance.
+                </p>
+
+                <div class="modal-actions">
+                    <button class="btn-luxury" onclick="requestQuote(event)">
+                        Request Quote
+                    </button>
+                    <button class="btn-luxury" onclick="addToWishlist(event)">
+                        <i class="far fa-heart"></i> Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 360 Viewer -->
+    <div class="viewer-360" id="viewer360">
+        <button class="viewer-close" onclick="close360Viewer()">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="viewer-container">
+            <img src="" alt="360 View" class="viewer-image" id="viewerImage" draggable="false">
+        </div>
+        <div class="viewer-controls">
+            <p class="viewer-instruction">Click and drag to explore every angle</p>
+        </div>
+    </div>
+
+    <script>
+        // Luxury Product Data
+        const products = [
+            {
+                id: 1,
+                name: "The Regent Crystal Trophy",
+                category: "trophies",
+                image: "https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=800&q=80",
+                description: "An exquisite crystal monument capturing light and achievement in perfect harmony.",
+                material: "Optical Crystal",
+                dimensions: '12" x 8" x 3"',
+                weight: "3.2 kg",
+                customization: "Deep Laser Etching",
+                images360: [
+                    "https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=800&q=80",
+                    "https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=800&q=80",
+                    "https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=800&q=80"
+                ]
+            },
+            {
+                id: 2,
+                name: "Heritage Leather Key Fob",
+                category: "keychains",
+                image: "https://images.unsplash.com/photo-1605218427306-022ba6c08496?w=800&q=80",
+                description: "Italian leather meets brushed brass in this timeless accessory.",
+                material: "Full-grain Leather & Brass",
+                dimensions: '2.5" x 1.2"',
+                weight: "45g",
+                customization: "Blind Debossing",
+                images360: [
+                    "https://images.unsplash.com/photo-1605218427306-022ba6c08496?w=800&q=80",
+                    "https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=800&q=80"
+                ]
+            },
+            {
+                id: 3,
+                name: "Physician's Precision Monitor",
+                category: "healthcare",
+                image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80",
+                description: "Medical excellence wrapped in understated luxury for the discerning professional.",
+                material: "Surgical Steel & Sapphire Glass",
+                dimensions: '6" x 4" x 3"',
+                weight: "280g",
+                customization: "Engraved Plaque",
+                images360: [
+                    "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80",
+                    "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=800&q=80"
+                ]
+            },
+            {
+                id: 4,
+                name: "The Statesman's Fountain Pen",
+                category: "pens",
+                image: "https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=800&q=80",
+                description: "A writing instrument of distinction, featuring a 14k gold nib and ebonite body.",
+                material: "Ebonite & 14k Gold",
+                dimensions: '5.5" length',
+                weight: "32g",
+                customization: "Hand-engraved Monogram",
+                images360: [
+                    "https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=800&q=80",
+                    "https://images.unsplash.com/photo-1565610222536-ef125c59da2e?w=800&q=80"
+                ]
+            },
+            {
+                id: 5,
+                name: "Alpine Artisan Cheese Selection",
+                category: "dairy",
+                image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800&q=80",
+                description: "Curated from heritage creameries, presented in a handcrafted walnut case.",
+                material: "Aged 24 months",
+                dimensions: '14" x 10" x 4"',
+                weight: "1.8 kg",
+                customization: "Custom Veneer",
+                images360: [
+                    "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800&q=80",
+                    "https://images.unsplash.com/photo-1486297678749-177dd9e3d2d5?w=800&q=80"
+                ]
+            },
+            {
+                id: 6,
+                name: "The Archivist's Journal",
+                category: "other",
+                image: "https://images.unsplash.com/photo-1544816155-12df9643f363?w=800&q=80",
+                description: "Hand-bound in full-grain leather with archival cotton paper.",
+                material: "Calfskin Leather",
+                dimensions: "A5 (148 x 210mm)",
+                weight: "380g",
+                customization: "Gold Foil Stamping",
+                images360: [
+                    "https://images.unsplash.com/photo-1544816155-12df9643f363?w=800&q=80",
+                    "https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&q=80"
+                ]
+            },
+            {
+                id: 7,
+                name: "The Constellation Star Trophy",
+                category: "trophies",
+                image: "https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=800&q=80",
+                description: "A celestial celebration of achievement in gold-plated bronze.",
+                material: "Bronze with 24k Gold Plate",
+                dimensions: '15" x 10" x 5"',
+                weight: "4.5 kg",
+                customization: "Bronze Casting",
+                images360: [
+                    "https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=800&q=80",
+                    "https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=800&q=80"
+                ]
+            },
+            {
+                id: 8,
+                name: "The Minimalist Titanium Keyholder",
+                category: "keychains",
+                image: "https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=800&q=80",
+                description: "Aerospace-grade titanium meets Japanese precision engineering.",
+                material: "Grade 5 Titanium",
+                dimensions: '2" x 0.8"',
+                weight: "18g",
+                customization: "Laser Marking",
+                images360: [
+                    "https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=800&q=80",
+                    "https://images.unsplash.com/photo-1605218427306-022ba6c08496?w=800&q=80"
+                ]
+            },
+            {
+                id: 9,
+                name: "The Guardian Health Monitor",
+                category: "healthcare",
+                image: "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=800&q=80",
+                description: "Clinical precision housed in ceramic and brushed aluminum.",
+                material: "Medical Ceramic",
+                dimensions: '5.5" x 3" x 1.5"',
+                weight: "150g",
+                customization: "Ceramic Printing",
+                images360: [
+                    "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=800&q=80",
+                    "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80"
+                ]
+            },
+            {
+                id: 10,
+                name: "The Diplomat Rollerball",
+                category: "pens",
+                image: "https://images.unsplash.com/photo-1565610222536-ef125c59da2e?w=800&q=80",
+                description: "Carbon fiber elegance with platinum-plated accents.",
+                material: "Carbon Fiber & Platinum",
+                dimensions: '5.2" length',
+                weight: "28g",
+                customization: "Diamond Engraving",
+                images360: [
+                    "https://images.unsplash.com/photo-1565610222536-ef125c59da2e?w=800&q=80",
+                    "https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=800&q=80"
+                ]
+            },
+            {
+                id: 11,
+                name: "Heritage Creamery Collection",
+                category: "dairy",
+                image: "https://images.unsplash.com/photo-1486297678749-177dd9e3d2d5?w=800&q=80",
+                description: "Small-batch artisanal dairy in a bespoke oak presentation crate.",
+                material: "Farm-fresh Organic",
+                dimensions: '16" x 12" x 6"',
+                weight: "2.1 kg",
+                customization: "Oak Engraving",
+                images360: [
+                    "https://images.unsplash.com/photo-1486297678749-177dd9e3d2d5?w=800&q=80",
+                    "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800&q=80"
+                ]
+            },
+            {
+                id: 12,
+                name: "The Executive Data Vault",
+                category: "other",
+                image: "https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&q=80",
+                description: "Encrypted storage in a machined aluminum chassis with leather wrap.",
+                material: "Aluminum & Saddle Leather",
+                dimensions: '2.5" x 0.9"',
+                weight: "45g",
+                customization: "Leather Embossing",
+                images360: [
+                    "https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&q=80",
+                    "https://images.unsplash.com/photo-1544816155-12df9643f363?w=800&q=80"
+                ]
+            }
+        ];
+
+        let currentProduct = null;
+        let current360Index = 0;
+        let isDragging = false;
+        let startX = 0;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+            initParallax();
+            initCursor();
+            initScrollReveal();
+            initNavbar();
+        });
+
+        // Custom Cursor
+        function initCursor() {
+            if (window.matchMedia("(pointer: coarse)").matches) return;
+
+            const cursor = document.querySelector('.cursor');
+            const follower = document.querySelector('.cursor-follower');
+
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+
+                setTimeout(() => {
+                    follower.style.left = e.clientX + 'px';
+                    follower.style.top = e.clientY + 'px';
+                }, 100);
+            });
+
+            document.querySelectorAll('a, button, .product-card').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.style.transform = 'scale(2)';
+                    follower.style.transform = 'scale(1.5)';
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.style.transform = 'scale(1)';
+                    follower.style.transform = 'scale(1)';
+                });
+            });
+        }
+
+        // Parallax Effect
+        function initParallax() {
+            const heroBg = document.getElementById('heroBg');
+
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const rate = scrolled * 0.5;
+
+                if (heroBg) {
+                    heroBg.style.transform = `translate3d(0, ${rate}px, 0)`;
+                }
+            });
+        }
+
+        // Scroll Reveal
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = () => {
+                reveals.forEach(element => {
+                    const windowHeight = window.innerHeight;
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+
+                    if (elementTop < windowHeight - elementVisible) {
+                        element.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+        }
+
+        // Navbar Effect
+        function initNavbar() {
+            const navbar = document.getElementById('navbar');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // Filter Products
+        function filterProducts(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(category) ||
+                    (category === 'all' && btn.textContent.includes('All'))) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Animate grid out
+            const grid = document.getElementById('productsGrid');
+            grid.style.opacity = '0';
+            grid.style.transform = 'translateY(20px)';
+
+            setTimeout(() => {
+                renderProducts(category);
+                grid.style.opacity = '1';
+                grid.style.transform = 'translateY(0)';
+            }, 300);
+        }
+
+        function renderProducts(category) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            const filtered = category === 'all'
+                ? products
+                : products.filter(p => p.category === category);
+
+            filtered.forEach((product, index) => {
+                const card = createProductCard(product, index);
+                grid.appendChild(card);
+            });
+        }
+
+        function createProductCard(product, index) {
+            const card = document.createElement('div');
+            card.className = 'product-card reveal';
+            card.style.transitionDelay = `${index * 0.1}s`;
+            card.onclick = () => openModal(product);
+
+            card.innerHTML = `
+                <div class="product-image-wrapper">
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-overlay"></div>
+                    <div class="product-actions">
+                        <button class="action-btn" onclick="event.stopPropagation(); quickView(${product.id})">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="action-btn" onclick="event.stopPropagation(); toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">${product.category}</span>
+                    <h3 class="product-name">${product.name}</h3>
+                    <p class="product-description">${product.description}</p>
+                    <div class="product-footer">
+                        <span class="product-meta">${product.material}</span>
+                        <span class="view-details">View Details <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            `;
+
+            return card;
+        }
+
+        // Modal Functions
+        function openModal(product) {
+            currentProduct = product;
+
+            document.getElementById('modalImage').src = product.image;
+            document.getElementById('modalCategory').textContent = product.category;
+            document.getElementById('modalTitle').textContent = product.name;
+            document.getElementById('modalMaterial').textContent = product.material;
+            document.getElementById('modalDimensions').textContent = product.dimensions;
+            document.getElementById('modalWeight').textContent = product.weight;
+            document.getElementById('modalCustomization').textContent = product.customization;
+            document.getElementById('modalDescription').textContent = product.description;
+
+            document.getElementById('productModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function quickView(id) {
+            const product = products.find(p => p.id === id);
+            if (product) openModal(product);
+        }
+
+        function toggleWishlist(btn) {
+            const icon = btn.querySelector('i');
+            if (icon.classList.contains('far')) {
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+                icon.style.color = '#c9a961';
+            } else {
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+                icon.style.color = '';
+            }
+        }
+
+        function requestQuote(event) {
+            const btn = event.target;
+            const originalText = btn.textContent;
+
+            btn.innerHTML = '<i class="fas fa-check"></i> Request Sent';
+            btn.style.borderColor = '#22c55e';
+            btn.style.color = '#22c55e';
+
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.borderColor = '';
+                btn.style.color = '';
+                closeModal();
+            }, 2000);
+        }
+
+        function addToWishlist(event) {
+            const btn = event.target.closest('.btn-luxury');
+            const icon = btn.querySelector('i');
+
+            if (icon.classList.contains('far')) {
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+                btn.innerHTML = '<i class="fas fa-heart"></i> Saved';
+            } else {
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+                btn.innerHTML = '<i class="far fa-heart"></i> Save';
+            }
+        }
+
+        // 360 Viewer
+        function open360Viewer() {
+            if (!currentProduct || !currentProduct.images360) return;
+
+            current360Index = 0;
+            document.getElementById('viewerImage').src = currentProduct.images360[0];
+            document.getElementById('viewer360').classList.add('active');
+
+            const viewerImage = document.getElementById('viewerImage');
+            // Remove existing listeners to prevent memory leaks
+            viewerImage.removeEventListener('mousedown', startDrag);
+            viewerImage.removeEventListener('mousemove', drag);
+            viewerImage.removeEventListener('mouseup', endDrag);
+            viewerImage.removeEventListener('mouseleave', endDrag);
+            viewerImage.removeEventListener('touchstart', handleTouch);
+            viewerImage.removeEventListener('touchmove', handleTouch);
+            viewerImage.removeEventListener('touchend', endDrag);
+            // Add listeners
+            viewerImage.addEventListener('mousedown', startDrag);
+            viewerImage.addEventListener('mousemove', drag);
+            viewerImage.addEventListener('mouseup', endDrag);
+            viewerImage.addEventListener('mouseleave', endDrag);
+            viewerImage.addEventListener('touchstart', handleTouch);
+            viewerImage.addEventListener('touchmove', handleTouch);
+            viewerImage.addEventListener('touchend', endDrag);
+        }
+
+        function close360Viewer() {
+            document.getElementById('viewer360').classList.remove('active');
+        }
+
+        function startDrag(e) {
+            isDragging = true;
+            startX = e.clientX || (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
+        }
+
+        function drag(e) {
+            if (!isDragging) return;
+            e.preventDefault();
+
+            const x = e.clientX || (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
+            const diff = x - startX;
+
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) {
+                    current360Index = (current360Index + 1) % currentProduct.images360.length;
+                } else {
+                    current360Index = (current360Index - 1 + currentProduct.images360.length) % currentProduct.images360.length;
+                }
+                document.getElementById('viewerImage').src = currentProduct.images360[current360Index];
+                startX = x;
+            }
+        }
+
+        function endDrag() {
+            isDragging = false;
+        }
+
+        function handleTouch(e) {
+            e.preventDefault();
+            if (e.type === 'touchstart') {
+                startDrag(e);
+            } else if (e.type === 'touchmove') {
+                drag(e);
+            }
+        }
+
+        // Close modal on outside click
+        document.getElementById('productModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeModal();
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                close360Viewer();
+            }
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
